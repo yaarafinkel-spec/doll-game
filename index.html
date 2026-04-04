@@ -51,10 +51,12 @@
 
     /* ===== DOLL ===== */
     .doll-wrapper {
-      position: relative;
+      position: sticky;
+      top: 20px;
       width: 180px;
       height: 400px;
       flex-shrink: 0;
+      align-self: flex-start;
     }
 
     /* z-index layers:
@@ -274,6 +276,12 @@
       gap: 12px;
       max-width: 320px;
       width: 100%;
+      max-height: calc(100vh - 80px);
+      overflow-y: auto;
+      padding-left: 4px;
+      padding-right: 4px;
+      scrollbar-width: thin;
+      scrollbar-color: #f0a0c0 transparent;
     }
 
     .category {
@@ -441,6 +449,7 @@
         <button class="item-btn" onclick="setHair('#222222',this)">🖤 שחור</button>
         <button class="item-btn" onclick="setHair('#CC3300',this)">🔴 אדמוני</button>
         <button class="item-btn" onclick="setHair('#FF69B4',this)">🩷 ורוד</button>
+        <button class="item-btn" onclick="setHair('#8B44CC',this)">💜 סגול</button>
         <button class="item-btn" onclick="setHair('#E8E8E8',this)">🩶 לבן</button>
       </div>
     </div>
@@ -542,7 +551,11 @@
 
   // Golden sparks
   const sparkChars = ['✦','✧','⋆','★','✨','·','◆','✼','❋','✺'];
-  const sparkColors = ['#FFD700','#FFC200','#FFAA00','#FFE066','#FFF0A0','#FFB700'];
+  const sparkColors = [
+    '#FFD700','#FF4444','#FF8800','#FFEE00',
+    '#44DD44','#00CCFF','#8844FF','#FF44CC',
+    '#FF6699','#00FFAA','#AADDFF','#FFAAEE',
+  ];
   for (let i = 0; i < 55; i++) {
     const s = document.createElement('div');
     s.className = 'spark';
